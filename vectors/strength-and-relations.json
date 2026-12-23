@@ -1,0 +1,138 @@
+[
+  {
+    "id": "strength-strong",
+    "rules": [
+      "STRENGTH-SCORE"
+    ],
+    "call": "scoreStrength",
+    "input": {
+      "date": "2000-01-01",
+      "time": "12:00",
+      "timezone": "Asia/Shanghai",
+      "gender": "male"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "strength": {
+        "pillars": "己卯 丙子 戊午 戊午",
+        "verdict": {
+          "zh": "身強"
+        },
+        "support_ratio": 0.6364,
+        "favorable": [
+          {
+            "element": {
+              "zh": "金"
+            }
+          },
+          {
+            "element": {
+              "zh": "木"
+            }
+          },
+          {
+            "element": {
+              "zh": "水"
+            }
+          }
+        ],
+        "seasonal_hint": {
+          "element": {
+            "zh": "火"
+          }
+        }
+      }
+    },
+    "check": "Kaucim convention: add the slot weights listed in RULES.md by hand."
+  },
+  {
+    "id": "strength-weak",
+    "rules": [
+      "STRENGTH-SCORE"
+    ],
+    "call": "scoreStrength",
+    "input": {
+      "date": "2023-03-22",
+      "timezone": "Asia/Hong_Kong",
+      "gender": "female",
+      "time": "12:00"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "strength": {
+        "verdict": {
+          "zh": "身弱"
+        },
+        "support_ratio": 0.1429,
+        "scored_on": "four_pillars"
+      }
+    },
+    "check": "Kaucim convention: add the slot weights listed in RULES.md by hand."
+  },
+  {
+    "id": "strength-without-hour",
+    "rules": [
+      "STRENGTH-SCORE",
+      "HOUR-UNKNOWN"
+    ],
+    "call": "scoreStrength",
+    "input": {
+      "date": "2023-03-22",
+      "timezone": "Asia/Hong_Kong",
+      "gender": "female"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "strength": {
+        "pillars": "癸卯 乙卯 己卯",
+        "verdict": {
+          "zh": "身弱"
+        },
+        "support_ratio": 0,
+        "scored_on": "three_pillars_hour_unknown"
+      }
+    },
+    "check": "Kaucim convention: add the slot weights listed in RULES.md by hand."
+  },
+  {
+    "id": "relations-hk-noon",
+    "rules": [
+      "RELATIONS"
+    ],
+    "call": "explainRelations",
+    "input": {
+      "date": "2023-03-22",
+      "timezone": "Asia/Hong_Kong",
+      "gender": "female",
+      "time": "12:00"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": [
+      {
+        "ruleId": "REL-STEM",
+        "label": "乙庚合"
+      },
+      {
+        "ruleId": "REL-BRANCH",
+        "label": "卯午相破"
+      },
+      {
+        "ruleId": "REL-BRANCH",
+        "label": "卯午相破"
+      },
+      {
+        "ruleId": "REL-BRANCH",
+        "label": "卯午相破"
+      }
+    ],
+    "check": "Standard combination and break pairs; which relations are listed is a Kaucim convention."
+  }
+]

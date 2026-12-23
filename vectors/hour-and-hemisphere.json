@@ -1,0 +1,101 @@
+[
+  {
+    "id": "hk-no-hour-on-lichun",
+    "rules": [
+      "HOUR-UNKNOWN",
+      "YEAR-LICHUN"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2026-02-04",
+      "timezone": "Asia/Hong_Kong",
+      "gender": "male"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": true,
+      "chart": {
+        "pillars": {
+          "year": {
+            "ganzhi": "丙午"
+          },
+          "month": {
+            "ganzhi": "庚寅"
+          },
+          "day": {
+            "ganzhi": "己酉"
+          },
+          "hour": null
+        },
+        "uncertain_pillars": [
+          "hour",
+          "month",
+          "year"
+        ],
+        "palaces": {
+          "ming_gong": null,
+          "shen_gong": null
+        },
+        "solar_terms": {
+          "on_birth_date": {
+            "at": "2026-02-04T04:02:08+08:00"
+          }
+        }
+      }
+    },
+    "check": "Hong Kong Observatory lists 立春 2026 on 4 February at 04:02."
+  },
+  {
+    "id": "sydney-southern-hemisphere",
+    "rules": [
+      "SOUTH",
+      "TRUE-SOLAR",
+      "MONTH-JIE"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2008-10-05",
+      "time": "12:00",
+      "timezone": "Australia/Sydney",
+      "gender": "male",
+      "longitude": 151.2,
+      "use_true_solar_time": true,
+      "hemisphere": "south"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": true,
+      "chart": {
+        "pillars": {
+          "year": {
+            "ganzhi": "戊子"
+          },
+          "month": {
+            "ganzhi": "辛酉"
+          },
+          "day": {
+            "ganzhi": "戊寅"
+          },
+          "hour": {
+            "ganzhi": "戊午"
+          }
+        },
+        "birth": {
+          "utc_offset_minutes": 660,
+          "daylight_saving_minutes": 60,
+          "chart_time": "2008-10-05 11:16:38"
+        },
+        "alternatives": {
+          "southern_month_pillar": {
+            "month_pillar": "乙卯"
+          }
+        }
+      }
+    },
+    "check": "Offset: IANA database (daylight saving began that morning). Not reversing the month is a Kaucim convention."
+  }
+]

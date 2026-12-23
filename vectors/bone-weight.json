@@ -1,0 +1,168 @@
+[
+  {
+    "id": "last-day-before-lunar-new-year",
+    "rules": [
+      "BONE-DATE"
+    ],
+    "call": "calculateBoneWeight",
+    "input": [
+      "1971-01-26",
+      null,
+      7
+    ],
+    "expected": {
+      "yearName": "庚戌",
+      "lunarMonth": 12,
+      "lunarDay": 30,
+      "yearWeight": 9,
+      "monthWeight": 5,
+      "dayWeight": 6,
+      "total": null,
+      "min": 26,
+      "max": 36
+    },
+    "check": "Lunar date: Hong Kong Observatory conversion table for 1971. Weights: the traditional 稱骨 tables; this package's table is the reference."
+  },
+  {
+    "id": "lunar-new-year-1971",
+    "rules": [
+      "BONE-DATE"
+    ],
+    "call": "calculateBoneWeight",
+    "input": [
+      "1971-01-27",
+      null,
+      7
+    ],
+    "expected": {
+      "yearName": "辛亥",
+      "lunarMonth": 1,
+      "lunarDay": 1,
+      "yearWeight": 17,
+      "monthWeight": 6,
+      "dayWeight": 5,
+      "min": 34,
+      "max": 44
+    },
+    "check": "Lunar date: Hong Kong Observatory conversion table for 1971. Weights: the traditional 稱骨 tables; this package's table is the reference."
+  },
+  {
+    "id": "leap-second-month-15",
+    "rules": [
+      "BONE-LEAP"
+    ],
+    "call": "calculateBoneWeight",
+    "input": [
+      "2023-04-05",
+      0,
+      7
+    ],
+    "expected": {
+      "lunarMonth": -2,
+      "lunarDay": 15,
+      "monthWeight": 7,
+      "dayWeight": 10,
+      "hourWeight": 16,
+      "total": 45
+    },
+    "check": "Lunar date: Hong Kong Observatory conversion table for 2023. Weights: the traditional 稱骨 tables; this package's table is the reference."
+  },
+  {
+    "id": "leap-second-month-16",
+    "rules": [
+      "BONE-LEAP"
+    ],
+    "call": "calculateBoneWeight",
+    "input": [
+      "2023-04-06",
+      0,
+      7
+    ],
+    "expected": {
+      "lunarMonth": -2,
+      "lunarDay": 16,
+      "monthWeight": 7,
+      "dayWeight": 8,
+      "total": 43
+    },
+    "check": "Lunar date: Hong Kong Observatory conversion table for 2023. Weights: the traditional 稱骨 tables; this package's table is the reference."
+  },
+  {
+    "id": "ordinary-second-month-15",
+    "rules": [
+      "BONE-LEAP"
+    ],
+    "call": "calculateBoneWeight",
+    "input": [
+      "2023-03-06",
+      0,
+      7
+    ],
+    "expected": {
+      "lunarMonth": 2,
+      "lunarDay": 15,
+      "monthWeight": 7,
+      "dayWeight": 10,
+      "total": 45
+    },
+    "check": "Lunar date: Hong Kong Observatory conversion table for 2023. Weights: the traditional 稱骨 tables; this package's table is the reference."
+  },
+  {
+    "id": "new-year-eve-zi-hour",
+    "rules": [
+      "BONE-DATE",
+      "BONE-HOUR"
+    ],
+    "call": "calculateBoneWeight",
+    "input": [
+      "2024-02-09",
+      0,
+      7
+    ],
+    "expected": {
+      "yearName": "癸卯",
+      "lunarMonth": 12,
+      "lunarDay": 30,
+      "hourWeight": 16,
+      "total": 39
+    },
+    "check": "Lunar date: Hong Kong Observatory conversion table for 2024. Weights: the traditional 稱骨 tables; this package's table is the reference."
+  },
+  {
+    "id": "gui-hai-seven",
+    "rules": [
+      "BONE-GUIHAI"
+    ],
+    "call": "calculateBoneWeight",
+    "input": [
+      "1983-06-15",
+      0,
+      7
+    ],
+    "expected": {
+      "yearName": "癸亥",
+      "yearWeight": 7,
+      "total": 44,
+      "hasYearVariant": true
+    },
+    "check": "Published tables disagree: 0.7 liang (default) or 0.6."
+  },
+  {
+    "id": "gui-hai-six",
+    "rules": [
+      "BONE-GUIHAI"
+    ],
+    "call": "calculateBoneWeight",
+    "input": [
+      "1983-06-15",
+      0,
+      6
+    ],
+    "expected": {
+      "yearName": "癸亥",
+      "yearWeight": 6,
+      "total": 43
+    },
+    "check": "Published tables disagree: 0.7 liang (default) or 0.6."
+  }
+]

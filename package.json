@@ -1,0 +1,74 @@
+{
+  "name": "@kaucim/bazi-engine",
+  "version": "0.1.0",
+  "description": "BaZi (Four Pillars, 八字) calculation in TypeScript: exact solar-term boundaries, time zones and daylight saving, true solar time, luck pillars, strength score and bone weight. Runs offline.",
+  "keywords": [
+    "bazi",
+    "ba-zi",
+    "four-pillars",
+    "八字",
+    "四柱",
+    "chinese-astrology",
+    "chinese-calendar",
+    "solar-terms",
+    "節氣",
+    "true-solar-time",
+    "luck-pillars",
+    "ten-gods",
+    "shensha",
+    "bone-weight",
+    "chenggu",
+    "稱骨",
+    "typescript"
+  ],
+  "license": "MIT",
+  "author": "Kaucim (https://www.kaucim.ai)",
+  "homepage": "https://www.kaucim.ai/developers#calculation-package",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mingyan9989/kaucim-bazi-engine.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mingyan9989/kaucim-bazi-engine/issues"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./bone-weight": {
+      "types": "./dist/bone-weight.d.ts",
+      "import": "./dist/bone-weight.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "vectors",
+    "licenses",
+    "verify.mjs",
+    "RULES.md",
+    "CHANGELOG.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "lunar-typescript": "1.8.6",
+    "zod": "4.6.6"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.0",
+    "typescript": "5.9.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

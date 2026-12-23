@@ -1,0 +1,237 @@
+[
+  {
+    "id": "ny-jingzhe-2100",
+    "rules": [
+      "MONTH-JIE",
+      "INSTANT"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2024-03-04",
+      "timezone": "America/New_York",
+      "gender": "male",
+      "time": "21:00"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": true,
+      "chart": {
+        "pillars": {
+          "year": {
+            "ganzhi": "甲辰"
+          },
+          "month": {
+            "ganzhi": "丙寅"
+          },
+          "day": {
+            "ganzhi": "丁卯"
+          },
+          "hour": {
+            "ganzhi": "辛亥"
+          }
+        }
+      }
+    },
+    "check": "Hong Kong Observatory lists 驚蟄 2024 on 5 March at 10:23 (UTC+8, to the minute), which is 21:23 on 4 March in New York."
+  },
+  {
+    "id": "ny-jingzhe-2122",
+    "rules": [
+      "MONTH-JIE",
+      "INSTANT"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2024-03-04",
+      "timezone": "America/New_York",
+      "gender": "male",
+      "time": "21:22"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": true,
+      "chart": {
+        "pillars": {
+          "year": {
+            "ganzhi": "甲辰"
+          },
+          "month": {
+            "ganzhi": "丙寅"
+          },
+          "day": {
+            "ganzhi": "丁卯"
+          },
+          "hour": {
+            "ganzhi": "辛亥"
+          }
+        }
+      }
+    },
+    "check": "Hong Kong Observatory lists 驚蟄 2024 on 5 March at 10:23 (UTC+8, to the minute), which is 21:23 on 4 March in New York."
+  },
+  {
+    "id": "ny-jingzhe-2123",
+    "rules": [
+      "MONTH-JIE",
+      "INSTANT"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2024-03-04",
+      "timezone": "America/New_York",
+      "gender": "male",
+      "time": "21:23"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": true,
+      "chart": {
+        "pillars": {
+          "year": {
+            "ganzhi": "甲辰"
+          },
+          "month": {
+            "ganzhi": "丁卯"
+          },
+          "day": {
+            "ganzhi": "丁卯"
+          },
+          "hour": {
+            "ganzhi": "辛亥"
+          }
+        }
+      }
+    },
+    "check": "Hong Kong Observatory lists 驚蟄 2024 on 5 March at 10:23 (UTC+8, to the minute), which is 21:23 on 4 March in New York."
+  },
+  {
+    "id": "ny-jingzhe-2145",
+    "rules": [
+      "MONTH-JIE",
+      "INSTANT"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2024-03-04",
+      "timezone": "America/New_York",
+      "gender": "male",
+      "time": "21:45"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": true,
+      "chart": {
+        "pillars": {
+          "year": {
+            "ganzhi": "甲辰"
+          },
+          "month": {
+            "ganzhi": "丁卯"
+          },
+          "day": {
+            "ganzhi": "丁卯"
+          },
+          "hour": {
+            "ganzhi": "辛亥"
+          }
+        }
+      }
+    },
+    "check": "Hong Kong Observatory lists 驚蟄 2024 on 5 March at 10:23 (UTC+8, to the minute), which is 21:23 on 4 March in New York."
+  },
+  {
+    "id": "ny-jingzhe-second-44",
+    "rules": [
+      "MONTH-JIE",
+      "INSTANT"
+    ],
+    "call": "computeBazi",
+    "input": {
+      "solarYear": 2024,
+      "solarMonth": 3,
+      "solarDay": 4,
+      "timeIndex": 11,
+      "gender": "男",
+      "baziClock": {
+        "version": 2,
+        "hour": 21,
+        "minute": 22,
+        "utcMillis": 1709605364000
+      }
+    },
+    "expected": {
+      "pillars": {
+        "month": {
+          "ganzhi": "丙寅"
+        }
+      }
+    },
+    "check": "The second (02:22:45 UTC) is what lunar-typescript computes; public almanacs print the minute only. Internal function, engine input."
+  },
+  {
+    "id": "ny-jingzhe-second-45",
+    "rules": [
+      "MONTH-JIE",
+      "INSTANT"
+    ],
+    "call": "computeBazi",
+    "input": {
+      "solarYear": 2024,
+      "solarMonth": 3,
+      "solarDay": 4,
+      "timeIndex": 11,
+      "gender": "男",
+      "baziClock": {
+        "version": 2,
+        "hour": 21,
+        "minute": 22,
+        "utcMillis": 1709605365000
+      }
+    },
+    "expected": {
+      "pillars": {
+        "month": {
+          "ganzhi": "丁卯"
+        }
+      }
+    },
+    "check": "The second (02:22:45 UTC) is what lunar-typescript computes; public almanacs print the minute only. Internal function, engine input."
+  },
+  {
+    "id": "ny-jingzhe-second-46",
+    "rules": [
+      "MONTH-JIE",
+      "INSTANT"
+    ],
+    "call": "computeBazi",
+    "input": {
+      "solarYear": 2024,
+      "solarMonth": 3,
+      "solarDay": 4,
+      "timeIndex": 11,
+      "gender": "男",
+      "baziClock": {
+        "version": 2,
+        "hour": 21,
+        "minute": 22,
+        "utcMillis": 1709605366000
+      }
+    },
+    "expected": {
+      "pillars": {
+        "month": {
+          "ganzhi": "丁卯"
+        }
+      }
+    },
+    "check": "The second (02:22:45 UTC) is what lunar-typescript computes; public almanacs print the minute only. Internal function, engine input."
+  }
+]

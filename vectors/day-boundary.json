@@ -1,0 +1,343 @@
+[
+  {
+    "id": "hk-noon",
+    "rules": [
+      "DAY-CIVIL",
+      "YEAR-LICHUN",
+      "MONTH-JIE",
+      "HIDDEN-STEMS",
+      "LUCK-DIRECTION",
+      "LUCK-START"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2023-03-22",
+      "timezone": "Asia/Hong_Kong",
+      "gender": "female",
+      "time": "12:00"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": true,
+      "chart": {
+        "pillars": {
+          "year": {
+            "ganzhi": "癸卯",
+            "hidden_stems": [
+              {
+                "stem": "乙"
+              }
+            ]
+          },
+          "month": {
+            "ganzhi": "乙卯"
+          },
+          "day": {
+            "ganzhi": "己卯"
+          },
+          "hour": {
+            "ganzhi": "庚午",
+            "hidden_stems": [
+              {
+                "stem": "丁"
+              },
+              {
+                "stem": "己"
+              }
+            ]
+          }
+        },
+        "luck_pillars": {
+          "direction": "forward",
+          "starts_after": {
+            "years": 4,
+            "months": 7,
+            "days": 16,
+            "hours": 2
+          }
+        }
+      }
+    },
+    "check": "Lunar date: Hong Kong Observatory conversion table for 2023 (22 March is the first day of the leap second month). Day pillar: any printed Chinese almanac."
+  },
+  {
+    "id": "hk-noon-entered-as-lunar-date",
+    "rules": [
+      "LUNAR-INPUT"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2023-02-01",
+      "timezone": "Asia/Hong_Kong",
+      "gender": "female",
+      "calendar": "lunar",
+      "lunar_leap_month": true,
+      "time": "12:00"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": true,
+      "chart": {
+        "pillars": {
+          "year": {
+            "ganzhi": "癸卯"
+          },
+          "month": {
+            "ganzhi": "乙卯"
+          },
+          "day": {
+            "ganzhi": "己卯"
+          },
+          "hour": {
+            "ganzhi": "庚午"
+          }
+        },
+        "birth": {
+          "solar_date": "2023-03-22",
+          "lunar_date": {
+            "year": 2023,
+            "month": 2,
+            "day": 1,
+            "leap_month": true
+          }
+        }
+      }
+    },
+    "check": "Lunar date: Hong Kong Observatory conversion table for 2023 (22 March is the first day of the leap second month). Day pillar: any printed Chinese almanac."
+  },
+  {
+    "id": "hk-2300-same-day",
+    "rules": [
+      "DAY-23",
+      "ZI-HOUR-STEM"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2023-03-22",
+      "timezone": "Asia/Hong_Kong",
+      "gender": "female",
+      "time": "23:00"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": true,
+      "chart": {
+        "pillars": {
+          "year": {
+            "ganzhi": "癸卯"
+          },
+          "month": {
+            "ganzhi": "乙卯"
+          },
+          "day": {
+            "ganzhi": "己卯"
+          },
+          "hour": {
+            "ganzhi": "甲子"
+          }
+        },
+        "conventions": {
+          "late_zi": "same_day",
+          "late_zi_shifted": false
+        }
+      }
+    },
+    "check": "Kaucim convention (a choice between schools)."
+  },
+  {
+    "id": "hk-2300-next-day",
+    "rules": [
+      "DAY-23"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2023-03-22",
+      "timezone": "Asia/Hong_Kong",
+      "gender": "female",
+      "time": "23:00",
+      "late_zi": "next_day"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": true,
+      "chart": {
+        "pillars": {
+          "year": {
+            "ganzhi": "癸卯"
+          },
+          "month": {
+            "ganzhi": "乙卯"
+          },
+          "day": {
+            "ganzhi": "庚辰"
+          },
+          "hour": {
+            "ganzhi": "丙子"
+          }
+        },
+        "conventions": {
+          "late_zi": "next_day",
+          "late_zi_shifted": true
+        }
+      }
+    },
+    "check": "Convention of many calculators; offered as an option."
+  },
+  {
+    "id": "hk-2330-same-day",
+    "rules": [
+      "DAY-23",
+      "ZI-HOUR-STEM"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2023-03-22",
+      "timezone": "Asia/Hong_Kong",
+      "gender": "female",
+      "time": "23:30"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": true,
+      "chart": {
+        "pillars": {
+          "year": {
+            "ganzhi": "癸卯"
+          },
+          "month": {
+            "ganzhi": "乙卯"
+          },
+          "day": {
+            "ganzhi": "己卯"
+          },
+          "hour": {
+            "ganzhi": "甲子"
+          }
+        }
+      }
+    },
+    "check": "Kaucim convention. Some calculators print the day 己卯 with the hour 丙子 for this birth."
+  },
+  {
+    "id": "hk-2330-next-day",
+    "rules": [
+      "DAY-23"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2023-03-22",
+      "timezone": "Asia/Hong_Kong",
+      "gender": "female",
+      "time": "23:30",
+      "late_zi": "next_day"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": true,
+      "chart": {
+        "pillars": {
+          "year": {
+            "ganzhi": "癸卯"
+          },
+          "month": {
+            "ganzhi": "乙卯"
+          },
+          "day": {
+            "ganzhi": "庚辰"
+          },
+          "hour": {
+            "ganzhi": "丙子"
+          }
+        }
+      }
+    },
+    "check": "Convention of many calculators; offered as an option."
+  },
+  {
+    "id": "hk-2300-true-solar",
+    "rules": [
+      "TRUE-SOLAR"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2023-03-22",
+      "timezone": "Asia/Hong_Kong",
+      "gender": "female",
+      "time": "23:00",
+      "longitude": 114.17,
+      "use_true_solar_time": true
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": true,
+      "chart": {
+        "pillars": {
+          "year": {
+            "ganzhi": "癸卯"
+          },
+          "month": {
+            "ganzhi": "乙卯"
+          },
+          "day": {
+            "ganzhi": "己卯"
+          },
+          "hour": {
+            "ganzhi": "乙亥"
+          }
+        },
+        "birth": {
+          "chart_time": "2023-03-22 22:29:16",
+          "true_solar_time": {
+            "applied": true
+          }
+        }
+      }
+    },
+    "check": "Longitude correction is 4 minutes per degree from UTC+8; the equation of time comes from a published approximation and can be compared with any ephemeris to within about a minute."
+  },
+  {
+    "id": "hk-noon-resolved",
+    "rules": [
+      "INSTANT",
+      "LUNAR-INPUT"
+    ],
+    "call": "resolveBirth",
+    "input": {
+      "date": "2023-03-22",
+      "timezone": "Asia/Hong_Kong",
+      "gender": "female",
+      "time": "12:00"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": true,
+      "birth": {
+        "solarDate": "2023-03-22",
+        "utcOffsetMinutes": 480,
+        "instantMs": 1679457600000,
+        "lunarDate": {
+          "month": 2,
+          "day": 1,
+          "leap_month": true
+        }
+      }
+    },
+    "check": "Lunar date: Hong Kong Observatory conversion table for 2023 (22 March is the first day of the leap second month). Day pillar: any printed Chinese almanac."
+  }
+]

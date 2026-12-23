@@ -1,0 +1,146 @@
+[
+  {
+    "id": "ny-skipped-hour",
+    "rules": [
+      "DST-GAP"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2024-03-10",
+      "time": "02:30",
+      "timezone": "America/New_York",
+      "gender": "male"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "nonexistent_local_time"
+      }
+    },
+    "check": "IANA time-zone database: New York clocks went from 02:00 to 03:00 on 10 March 2024."
+  },
+  {
+    "id": "ny-repeated-hour-refused",
+    "rules": [
+      "DST-REPEAT"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2024-11-03",
+      "time": "01:30",
+      "timezone": "America/New_York",
+      "gender": "male"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "ambiguous_local_time",
+        "options": [
+          {
+            "utc_offset_minutes": -240,
+            "utc": "2024-11-03T05:30:00.000Z"
+          },
+          {
+            "utc_offset_minutes": -300,
+            "utc": "2024-11-03T06:30:00.000Z"
+          }
+        ]
+      }
+    },
+    "check": "IANA time-zone database: 01:30 happened twice in New York on 3 November 2024."
+  },
+  {
+    "id": "ny-repeated-hour-240",
+    "rules": [
+      "DST-REPEAT",
+      "LUCK-START"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2024-11-03",
+      "time": "01:30",
+      "timezone": "America/New_York",
+      "gender": "male",
+      "utc_offset_minutes": -240
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": true,
+      "chart": {
+        "pillars": {
+          "year": {
+            "ganzhi": "甲辰"
+          },
+          "month": {
+            "ganzhi": "甲戌"
+          },
+          "day": {
+            "ganzhi": "辛未"
+          },
+          "hour": {
+            "ganzhi": "己丑"
+          }
+        },
+        "birth": {
+          "utc_offset_minutes": -240
+        },
+        "luck_pillars": {
+          "starts_at_local": "2026-01-27 05:30:00"
+        }
+      }
+    },
+    "check": "IANA time-zone database: 01:30 happened twice in New York on 3 November 2024."
+  },
+  {
+    "id": "ny-repeated-hour-300",
+    "rules": [
+      "DST-REPEAT",
+      "LUCK-START"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2024-11-03",
+      "time": "01:30",
+      "timezone": "America/New_York",
+      "gender": "male",
+      "utc_offset_minutes": -300
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": true,
+      "chart": {
+        "pillars": {
+          "year": {
+            "ganzhi": "甲辰"
+          },
+          "month": {
+            "ganzhi": "甲戌"
+          },
+          "day": {
+            "ganzhi": "辛未"
+          },
+          "hour": {
+            "ganzhi": "己丑"
+          }
+        },
+        "birth": {
+          "utc_offset_minutes": -300
+        },
+        "luck_pillars": {
+          "starts_at_local": "2026-01-22 05:30:00"
+        }
+      }
+    },
+    "check": "IANA time-zone database: 01:30 happened twice in New York on 3 November 2024."
+  }
+]

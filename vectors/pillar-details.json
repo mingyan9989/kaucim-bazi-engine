@@ -1,0 +1,168 @@
+[
+  {
+    "id": "hk-noon-details",
+    "rules": [
+      "TEN-GODS",
+      "NAYIN",
+      "VOID",
+      "LIFE-STAGES",
+      "PALACES",
+      "SHENSHA",
+      "ELEMENT-COUNT"
+    ],
+    "call": "calculateBazi",
+    "input": {
+      "date": "2023-03-22",
+      "timezone": "Asia/Hong_Kong",
+      "gender": "female",
+      "time": "12:00"
+    },
+    "options": {
+      "asOf": "2026-12-23T00:00:00Z"
+    },
+    "expected": {
+      "ok": true,
+      "chart": {
+        "pillars": {
+          "year": {
+            "ganzhi": "癸卯",
+            "ten_god": {
+              "zh": "偏財"
+            },
+            "nayin": "金箔金",
+            "life_stage": {
+              "zh": "病"
+            },
+            "self_stage": {
+              "zh": "長生"
+            },
+            "xun_kong": "辰巳",
+            "shensha": [
+              "天乙貴人",
+              "文昌貴人",
+              "學堂",
+              "天廚貴人",
+              "將星"
+            ]
+          },
+          "month": {
+            "ganzhi": "乙卯",
+            "ten_god": {
+              "zh": "七殺"
+            },
+            "nayin": "大溪水",
+            "life_stage": {
+              "zh": "病"
+            },
+            "self_stage": {
+              "zh": "臨官"
+            },
+            "xun_kong": "子丑",
+            "shensha": [
+              "天乙貴人",
+              "福星貴人",
+              "文昌貴人",
+              "學堂",
+              "天廚貴人",
+              "將星"
+            ]
+          },
+          "day": {
+            "ganzhi": "己卯",
+            "ten_god": null,
+            "nayin": "城頭土",
+            "life_stage": {
+              "zh": "病"
+            },
+            "self_stage": {
+              "zh": "病"
+            },
+            "xun_kong": "申酉",
+            "shensha": [
+              "天乙貴人",
+              "月德合",
+              "文昌貴人",
+              "學堂",
+              "天廚貴人",
+              "將星"
+            ]
+          },
+          "hour": {
+            "ganzhi": "庚午",
+            "ten_god": {
+              "zh": "傷官"
+            },
+            "nayin": "路旁土",
+            "life_stage": {
+              "zh": "臨官"
+            },
+            "self_stage": {
+              "zh": "沐浴"
+            },
+            "xun_kong": "戌亥",
+            "shensha": [
+              "詞館",
+              "祿神",
+              "天喜"
+            ]
+          }
+        },
+        "palaces": {
+          "tai_yuan": {
+            "ganzhi": "丙午"
+          },
+          "tai_xi": {
+            "ganzhi": "甲戌"
+          },
+          "ming_gong": {
+            "ganzhi": "庚申"
+          },
+          "shen_gong": {
+            "ganzhi": "壬戌"
+          }
+        },
+        "five_elements": {
+          "counts": [
+            {
+              "element": {
+                "zh": "金"
+              },
+              "count": 1
+            },
+            {
+              "element": {
+                "zh": "木"
+              },
+              "count": 4,
+              "tendency": {
+                "zh": "過旺"
+              }
+            },
+            {
+              "element": {
+                "zh": "水"
+              },
+              "count": 1
+            },
+            {
+              "element": {
+                "zh": "火"
+              },
+              "count": 1
+            },
+            {
+              "element": {
+                "zh": "土"
+              },
+              "count": 1,
+              "tendency": {
+                "zh": "偏弱"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "check": "Worked out by hand from the rules in RULES.md. The 納音 and 空亡 of each pair are in any printed table of the sixty pairs. The 神煞 follow the tables in lib/ziwei/bazi-shensha.js, starting from the year stem 癸, the day stem 己 and the branch 卯."
+  }
+]
