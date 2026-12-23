@@ -10,14 +10,13 @@ The calendar work underneath is done by [lunar-typescript](https://github.com/6t
 
 ## Install
 
-You need Node 20 or later. The package is not on npm yet, so install the release file:
+You need Node 20 or later.
 
 ```sh
-curl -LO https://github.com/mingyan9989/kaucim-bazi-engine/releases/download/v0.1.0/kaucim-bazi-engine-0.1.0.tgz
-npm install ./kaucim-bazi-engine-0.1.0.tgz
+npm install @kaucim/bazi-engine
 ```
 
-Until this section says otherwise, a package with this name on npm is not ours.
+Each [GitHub release](https://github.com/mingyan9989/kaucim-bazi-engine/releases) has the same package as a file.
 
 ## Use
 
@@ -126,7 +125,7 @@ If a chart looks wrong, open an issue with the input, the value you expected and
 
 晚上 23 時後換不換日、起運怎樣折算、癸亥年稱骨算七錢還是六錢，各派做法不同。[RULES.md](RULES.md) 逐條寫明這裡採用哪一種，也標出哪些屬於門派分歧。
 
-套件還沒有放上 npm。安裝時先下載[壓縮檔](https://github.com/mingyan9989/kaucim-bazi-engine/releases/download/v0.1.0/kaucim-bazi-engine-0.1.0.tgz)，再執行 `npm install ./kaucim-bazi-engine-0.1.0.tgz`，需要 Node 20 或以上。要核對結果，進入套件目錄執行 `node verify.mjs`。公曆 1901 年起的出生日期可以計算。
+需要 Node 20 或以上，安裝時執行 `npm install @kaucim/bazi-engine`。要核對結果，進入套件目錄執行 `node verify.mjs`。公曆 1901 年起的出生日期可以計算。
 
 想直接在 Claude 或 ChatGPT 裡排盤，可以接上 [Kaucim MCP 伺服器](https://www.kaucim.ai/mcp)，計算規則相同。
 

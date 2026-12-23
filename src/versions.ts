@@ -2,7 +2,7 @@
 export function engineVersions(rules: string) {
   return {
     rules,
-    package: "0.1.0",
+    package: "0.1.1",
     calendar_library: "lunar-typescript 1.8.6",
     tzdata: process.versions.tz ?? "unknown",
     icu: process.versions.icu ?? "unknown",

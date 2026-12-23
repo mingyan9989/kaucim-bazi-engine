@@ -1,6 +1,6 @@
 {
   "name": "@kaucim/bazi-engine",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "BaZi (Four Pillars, 八字) calculation in TypeScript: exact solar-term boundaries, time zones and daylight saving, true solar time, luck pillars, strength score and bone weight. Runs offline.",
   "keywords": [
     "bazi",
