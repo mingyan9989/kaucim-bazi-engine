@@ -5,7 +5,7 @@ The code of this package is MIT licensed (see `LICENSE`). It includes or depends
 | Work | How it is used | Licence | Copyright | Full text |
 |---|---|---|---|---|
 | mingyu (Brhiza/mingyu, mingyu-core 0.2.1) | The 神煞 rule tables and logic in `dist/lib/ziwei/bazi-shensha.js` are adapted from it | MIT | Copyright (c) 2025 mingyu | `licenses/bazi-shensha.LICENSE-mingyu.txt` |
-| lunar-typescript 1.8.6 | Dependency: calendar conversion, solar terms, stems and branches | MIT | Copyright (c) 2020 6tail | `licenses/lunar-typescript.LICENSE.txt` |
+| lunar-typescript 1.8.6 | Dependency: calendar conversion, solar terms, stems and branches, hidden stems, Na Yin, palaces and luck pillars | MIT | Copyright (c) 2020 6tail | `licenses/lunar-typescript.LICENSE.txt` |
 | zod 4.6.6 | Dependency: input validation | MIT | Copyright (c) 2025 Colin McDonnell | `licenses/zod.LICENSE.txt` |
 
 Neither dependency has runtime dependencies of its own. The dependencies are installed by npm and their code is not copied into `dist/`. Time-zone data comes from the Node runtime.

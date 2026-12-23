@@ -4,6 +4,8 @@
 
 It runs on your machine and makes no network request. It is built from the modules that [kaucim.ai](https://www.kaucim.ai/en/bazi) runs, so anyone can use it to check the site's charts. It contains no interpretation text.
 
+The calendar work underneath is done by [lunar-typescript](https://github.com/6tail/lunar-typescript): stems and branches, hidden stems, Na Yin, the palaces, the instants of solar terms and the luck pillars. This package turns a clock time and time zone into one instant, handles daylight-saving gaps and repeats, true solar time and births after 23:00, and compares births with solar terms by that instant. It then adds the relations, the strength score and the bone weight. The Shen Sha tables are adapted from [mingyu](https://github.com/Brhiza/mingyu).
+
 [繁體中文說明](#繁體中文)
 
 ## Install
@@ -117,6 +119,8 @@ If a chart looks wrong, open an issue with the input, the value you expected and
 ## 繁體中文
 
 這是 [kaucim.ai](https://www.kaucim.ai/bazi) 所用的八字排盤程式，以 TypeScript 寫成，在你的電腦上離線運算。輸入出生日期、鐘錶時間、時區和性別，它會算出四柱、藏干、十神、神煞、前後節氣、大運、干支合沖刑害和身強身弱的計分，另附稱骨重量。套件只負責計算，不含解讀文字。
+
+底層曆法用開源庫 [lunar-typescript](https://github.com/6tail/lunar-typescript)，干支、藏干、納音、命宮、節氣時刻和大運由它推算。這個套件把鐘錶時間連時區換算成實際時刻，處理夏令時間、真太陽時和晚上 23 時後的換日，再算干支關係、旺衰計分和稱骨重量。神煞表改寫自開源庫 [mingyu](https://github.com/Brhiza/mingyu)。
 
 年柱在立春那一刻換，月柱在每個節那一刻換，在哪個時區出生都按同一瞬間比較。夏令時間跳過的鐘點會拒收，重複出現的鐘點會請你指明是哪一次。不知道出生時間便不排時柱，也不會拿中午代替。要用真太陽時，把 `use_true_solar_time` 設為 `true`，再填上出生地的經度。
 
